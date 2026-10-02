@@ -121,6 +121,9 @@ end)
 -- Enable break indent
 vim.o.breakindent = true
 
+-- Wrap long lines at word boundaries (when wrap is on)
+vim.o.linebreak = true
+
 -- Save undo history
 vim.o.undofile = true
 
