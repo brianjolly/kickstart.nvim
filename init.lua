@@ -995,11 +995,25 @@ require('lazy').setup({
   --   end,
   -- },
 
+  -- dark themes
+  { 'folke/tokyonight.nvim' },
+  { 'kdheepak/monochrome.nvim' },
+  { 'rockerBOO/boo-colorscheme-nvim' },
+  { 'datsfilipe/vesper.nvim' },
+  -- light themes
+  { 'dchinmay2/alabaster.nvim' },
+  { 'metalelf0/black-metal-theme-neovim' },
+  { 'acarapetis/vim-colors-github' },
+  { 'michaelmalick/vim-colors-bluedrake' },
   {
     'aliqyan-21/darkvoid.nvim',
     priority = 1000, -- Load this before all other start plugins.
     config = function()
-      vim.cmd 'colorscheme darkvoid'
+      vim.cmd 'colorscheme boo'
+      --vim.cmd 'colorscheme tokyonight-day'
+      --vim.cmd 'colorscheme github'
+      --vim.cmd 'colorscheme bluedrake'
+      --vim.cmd 'colorscheme alabaster'
     end,
   },
 
@@ -1083,7 +1097,7 @@ require('lazy').setup({
   -- require 'kickstart.plugins.lint',
   -- require 'kickstart.plugins.autopairs',
   require 'kickstart.plugins.neo-tree',
-  -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
+  require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
   -- NOTE: The import below can automatically add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --    This is the easiest way to modularize your config.
