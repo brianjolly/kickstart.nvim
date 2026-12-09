@@ -176,6 +176,9 @@ vim.o.confirm = true
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+-- Option-Esc is used by macOS for text-to-speech; make it a no-op in Neovim
+vim.keymap.set({ 'n', 'i', 'v', 'x', 's', 'o', 'c', 't' }, '<M-Esc>', '<Nop>', { desc = 'Ignore Option-Esc (macOS TTS)' })
+
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
