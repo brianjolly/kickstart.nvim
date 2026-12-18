@@ -178,6 +178,12 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Option-Esc is used by macOS for text-to-speech; make it a no-op in Neovim
 vim.keymap.set({ 'n', 'i', 'v', 'x', 's', 'o', 'c', 't' }, '<M-Esc>', '<Nop>', { desc = 'Ignore Option-Esc (macOS TTS)' })
+-- The TTS flow sends Cmd-C; copy the selection without touching the text
+vim.keymap.set({ 'n', 'i', 's', 'o', 'c', 't' }, '<D-c>', '<Nop>', { desc = 'Ignore Cmd-C (macOS TTS)' })
+vim.keymap.set({ 'v', 'x' }, '<D-c>', '"+y', { desc = 'Copy selection (Cmd-C)' })
+
+-- Distinct background/border for floating windows (K hover etc.)
+require 'config.float-style'
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
@@ -252,6 +258,15 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 local term_group = vim.api.nvim_create_augroup('UserTermConfig', { clear = true })
 vim.api.nvim_create_autocmd('TermOpen', {
   pattern = '*',
+  group = term_group,
+  callback = function()
+    vim.wo.number = false
+    vim.wo.relativenumber = false
+  end,
+})
+-- Disable line numbers in markdown buffers
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
   group = term_group,
   callback = function()
     vim.wo.number = false
@@ -1012,11 +1027,14 @@ require('lazy').setup({
     'aliqyan-21/darkvoid.nvim',
     priority = 1000, -- Load this before all other start plugins.
     config = function()
-      vim.cmd 'colorscheme boo'
+      --vim.cmd 'colorscheme boo'
       --vim.cmd 'colorscheme tokyonight-day'
+      --vim.cmd 'colorscheme tokyonight'
       --vim.cmd 'colorscheme github'
       --vim.cmd 'colorscheme bluedrake'
       --vim.cmd 'colorscheme alabaster'
+      --vim.cmd 'colorscheme black-metal'
+      vim.cmd 'colorscheme burzum'
     end,
   },
 
