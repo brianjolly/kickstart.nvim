@@ -5,3 +5,4 @@ nvim
 
 spell/
 lazy-lock.json
+disabled/speach-to-text/model/
